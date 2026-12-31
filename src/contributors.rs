@@ -116,7 +116,7 @@ impl App {
         let (rect, response) = ui.allocate_exact_size(CARD, Sense::click());
         let t = theme::hover(ui, &response);
         let fill = theme::PANEL.lerp_to_gamma(theme::RAISED, t);
-        let line = Stroke::new(1.0, theme::LINE.lerp_to_gamma(MUTED, t));
+        let line = Stroke::new(1.0_f32, theme::LINE.lerp_to_gamma(MUTED, t));
         ui.painter().rect(rect, 8.0, fill, line, StrokeKind::Inside);
 
         let center = rect.left_center() + vec2(44.0, 0.0);

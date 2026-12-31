@@ -130,9 +130,14 @@ pub fn show(ui: &mut Ui, images: &mut Images, tile: &Tile) -> Response {
         Color32::from_black_alpha(64)
     };
     let painter = ui.painter();
-    painter.rect_stroke(thumb, square, Stroke::new(1.0, edge), StrokeKind::Inside);
+    painter.rect_stroke(
+        thumb,
+        square,
+        Stroke::new(1.0_f32, edge),
+        StrokeKind::Inside,
+    );
     if tile.selected {
-        let white = Stroke::new(2.0, Color32::from_white_alpha(89));
+        let white = Stroke::new(2.0_f32, Color32::from_white_alpha(89));
         painter.rect_stroke(thumb, square, white, StrokeKind::Inside);
     }
 
@@ -155,7 +160,7 @@ pub fn show(ui: &mut Ui, images: &mut Images, tile: &Tile) -> Response {
                 center,
                 5.5,
                 color.gamma_multiply(0.85 * fade),
-                Stroke::new(1.0, ring),
+                Stroke::new(1.0_f32, ring),
             );
         }
     }

@@ -629,7 +629,7 @@ impl App {
         let mut then = None;
         let frame = Frame::new()
             .fill(PANEL)
-            .stroke(Stroke::new(1.0, theme::HOVER))
+            .stroke(Stroke::new(1.0_f32, theme::HOVER))
             .corner_radius(8)
             .inner_margin(Margin::same(20));
         let modal = egui::Modal::new(egui::Id::new("dialog"))
@@ -734,7 +734,7 @@ impl App {
                 ui.set_opacity(t);
                 Frame::new()
                     .fill(theme::RAISED)
-                    .stroke(Stroke::new(1.0, theme::HOVER))
+                    .stroke(Stroke::new(1.0_f32, theme::HOVER))
                     .corner_radius(8)
                     .inner_margin(Margin::symmetric(14, 10))
                     .show(ui, |ui| {
@@ -857,7 +857,7 @@ fn resize_edges(ctx: &Context) {
         )
     });
     let screen = ctx.content_rect();
-    let border = Stroke::new(1.0, LINE);
+    let border = Stroke::new(1.0_f32, LINE);
     let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, "edge".into()));
     if maximized {
         return;

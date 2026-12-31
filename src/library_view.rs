@@ -402,7 +402,7 @@ impl App {
                     }
                     let before = ui.opacity();
                     ui.set_opacity(before * t);
-                    let line = egui::Stroke::new(1.0, theme::LINE);
+                    let line = egui::Stroke::new(1.0_f32, theme::LINE);
                     ui.painter().hline(rect.x_range(), rect.bottom(), line);
 
                     let thumb = Rect::from_min_size(rect.min + vec2(0.0, 13.0), vec2(68.0, 52.0));

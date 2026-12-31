@@ -120,7 +120,7 @@ Install [Rust](https://rustup.rs), then run:
 cargo build --release
 ```
 
-The exe is in `target/release`. GitHub Actions also builds every push, and a tag such as `v2.0.0` publishes a release.
+The exe is in `target/release`.
 
 What counts as a CS:GO item is listed in `assets/csgo_items.txt`, taken from the last `items_game.txt` of the game.
 

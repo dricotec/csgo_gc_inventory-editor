@@ -101,14 +101,14 @@ pub fn install(ctx: &Context) {
         let v = &mut style.visuals;
         v.panel_fill = BG;
         v.window_fill = PANEL;
-        v.window_stroke = Stroke::new(1.0, HOVER);
+        v.window_stroke = Stroke::new(1.0_f32, HOVER);
         v.window_corner_radius = CornerRadius::same(8);
         v.menu_corner_radius = CornerRadius::same(6);
         v.extreme_bg_color = BAR;
         v.text_edit_bg_color = Some(BAR);
         v.faint_bg_color = PANEL;
         v.selection.bg_fill = Color32::from_rgb(0x4a, 0x4a, 0x52);
-        v.selection.stroke = Stroke::new(1.0, ACCENT);
+        v.selection.stroke = Stroke::new(1.0_f32, ACCENT);
         v.hyperlink_color = ACCENT;
         let radius = CornerRadius::same(4);
         let states = [
@@ -126,8 +126,8 @@ pub fn install(ctx: &Context) {
         for (w, fill, line, text) in states {
             w.bg_fill = fill;
             w.weak_bg_fill = fill;
-            w.bg_stroke = Stroke::new(1.0, line);
-            w.fg_stroke = Stroke::new(1.0, text);
+            w.bg_stroke = Stroke::new(1.0_f32, line);
+            w.fg_stroke = Stroke::new(1.0_f32, text);
             w.corner_radius = radius;
             w.expansion = 0.0;
         }
@@ -287,7 +287,7 @@ pub fn segments(ui: &mut Ui, options: &[&str], active: Option<usize>) -> Option<
     let share = |text: &str| text.chars().count() as f32 + 3.0;
     let total: f32 = options.iter().map(|t| share(t)).sum();
     let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 30.0), Sense::hover());
-    let line = Stroke::new(1.0, LINE);
+    let line = Stroke::new(1.0_f32, LINE);
     ui.painter().rect(rect, 5.0, BAR, line, StrokeKind::Inside);
     let under = ui.painter().add(egui::Shape::Noop);
     let mut left = rect.left();

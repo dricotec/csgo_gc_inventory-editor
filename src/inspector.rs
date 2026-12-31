@@ -94,7 +94,7 @@ fn wear_slider(ui: &mut Ui, wear: f32, limits: (f32, f32)) -> Option<f32> {
         }
     }
     let knob = Pos2::new(x(wear), track.center().y);
-    let ring = Stroke::new(3.0, theme::PANEL);
+    let ring = Stroke::new(3.0_f32, theme::PANEL);
     ui.painter().circle(knob, 9.0, egui::Color32::WHITE, ring);
     ui.painter()
         .circle_filled(knob, 4.0, TIER_COLORS[tier_of(wear)]);

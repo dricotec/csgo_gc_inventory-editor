@@ -2,87 +2,74 @@ name: Build
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  APP: csgo-inventory-editor
+
 jobs:
-  build-windows:
+  build:
     runs-on: windows-latest
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup default stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Lint
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: Build
+        run: cargo build --locked --release
+
+      - name: Collect files
+        shell: bash
+        run: |
+          mkdir dist
+          cp "target/release/$APP.exe" LICENSE.md dist/
+
+      - uses: actions/upload-artifact@v7
         with:
-          node-version: "20"
-          cache: "npm"
+          name: csgo-inventory-editor-windows
+          path: dist
+          if-no-files-found: error
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build Windows
-        run: npm run build
-
-      - name: Upload Windows artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: windows-release
-          path: |
-            release/*.exe
-            release/*.exe.blockmap
-
-  build-linux:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build Linux
-        run: npm run build:linux
-
-      - name: Upload Linux artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: linux-release
-          path: |
-            release/*.AppImage
-            release/*.deb
-            release/*.tar.gz
-
+  # Pushing a tag such as v2.0.0 also publishes a release with the exe.
   release:
-    needs: [build-windows, build-linux]
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/')
     permissions:
       contents: write
     steps:
-      - name: Download Windows artifacts
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
-          name: windows-release
-          path: release/windows
+          name: csgo-inventory-editor-windows
+          path: dist
 
-      - name: Download Linux artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: linux-release
-          path: release/linux
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            release/windows/*.exe
-            release/linux/*.AppImage
-            release/linux/*.deb
-            release/linux/*.tar.gz
-          generate_release_notes: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" "dist/$APP.exe" \
+            --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes
